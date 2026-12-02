@@ -27,26 +27,26 @@ app.post("/admin", async (req: Request, res: Response) => {
 
   //tipo de dado, utf8, o tipo de tamanho de memória
   if (typeof formPassword !== "string" || formPassword.length === 0) {
-    res.json({ message: "Informe uma senha" });
+    return res.json({ message: "Informe uma senha" });
   }
 
   if (formPassword !== formConfirmPassword) {
-    res.status(400).json({ message: "As senhas não coincidem" });
+    return res.status(400).json({ message: "As senhas não coincidem" });
   }
 
   if (Buffer.byteLength(formPassword, "utf8") > 72) {
-    res.status(400).json({ message: "A senha só pode ter 72 bytes" });
+    return res.status(400).json({ message: "A senha só pode ter 72 bytes" });
   }
 
   try {
     const senhaHash = await bcrypt.hash(formPassword, 10);
 
     console.log("hash da senha: ", senhaHash);
-    res.json({ message: "Dados recebidos com sucesso!" });
 
     db.prepare(
       "INSERT INTO clients (nome, email, senha_hash) VALUES (?, ?, ?)",
     ).run(formName, formEmail, senhaHash);
+    res.json({ message: "Dados recebidos com sucesso!" });
   } catch (error) {
     res.status(500).json({ message: "Não foi possível processar a senha" });
   }
@@ -55,7 +55,7 @@ app.post("/admin", async (req: Request, res: Response) => {
 //Interface dos dados da página login
 interface Cliente {
   email: string;
-  password: string;
+  senha_hash: string;
 }
 
 //rota para login
@@ -77,16 +77,27 @@ app.post("/login", async (req: Request, res: Response) => {
       return res.status(401).json({ message: "E-mail ou senha incorretos" });
     }
 
+    const passwordMatch = await bcrypt.compare(password, cliente.senha_hash);
+
+    if (!passwordMatch) {
+      return res.status(400).json({ message: "Senhas não coincidem" });
+    }
+
     //token: assinatura
     const token = jwt.sign({ email: cliente.email }, keySecret, {
       algorithm: "HS256",
-      expiresIn: "15 m",
+      expiresIn: "15m",
     });
 
     return res.json({ message: "Login bem-sucedido", token });
   } catch (error) {
     return res.status(500).json({ message: "Erro ao processar login" });
   }
+});
+
+//criação da rota privada para enviar autorização ao frontend para acessar o sistema
+app.post("/sys-agend-admin", async (req: Request, res: Response) => {
+  const authorization = req.headers.authorization;
 });
 
 app.listen(porta, () => {

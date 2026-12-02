@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "../css/Signin.module.css";
+import Header from "../components/Header/Header";
 interface SigninProps {
   aoEntrar: () => void;
 }
@@ -40,14 +41,7 @@ export default function Signin(props: SigninProps) {
   return (
     <>
       <main className="main">
-        <nav className={styles.mainNav}>
-          <a href="" className="navLogo">
-            SysAgend
-          </a>
-          <a href="" className="navClinic">
-            Área da clínica
-          </a>
-        </nav>
+        <Header />
         <div className="containerForm">
           <form
             onSubmit={(event) => {

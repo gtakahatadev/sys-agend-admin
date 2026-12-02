@@ -1,0 +1,19 @@
+.sideBar {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 250px;
+  height: 100vh;
+  background-color: var(--corPrimaria);
+}
+.sideBarLogo {
+  color: var(--corBase);
+  font-family: var(--fontePrincipal);
+  font-size: var(--font-size-lg);
+}
+.sideBarLink {
+  color: var(--corBase);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

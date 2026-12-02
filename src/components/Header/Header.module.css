@@ -1,0 +1,13 @@
+.mainNav {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 36px;
+  align-items: center;
+}
+.navLogo {
+  font-size: 24px;
+  color: var(--corPrimaria);
+}
+.navClinic {
+  color: var(--corPrimaria);
+}
