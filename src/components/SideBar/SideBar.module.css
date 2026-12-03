@@ -8,12 +8,15 @@
 }
 .sideBarLogo {
   color: var(--corBase);
-  font-family: var(--fontePrincipal);
+  font-family: var(--fonteSecundaria);
   font-size: var(--font-size-lg);
 }
 .sideBarLink {
   color: var(--corBase);
+  font-family: var(--fonteSecundaria);
+  font-size: var(--font-size-sm);
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-top: 2.5rem;
 }
