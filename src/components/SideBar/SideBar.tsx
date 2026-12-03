@@ -21,21 +21,33 @@ const sidebarLinks: SidebarLink[] = [
   { label: "Profissionais", href: "", icon: Briefcase },
   { label: "Serviços", href: "", icon: ClipboardList },
   { label: "Clientes", href: "", icon: Users },
-  { label: "Minha conta", href: "", icon: CircleUser },
 ];
 
 export default function SideBar() {
   return (
     <nav className={styles.sideBar}>
-      <a href="" className={styles.sideBarLogo}>
-        SysAgend
-      </a>
-      {sidebarLinks.map(({ label, href, icon: Icon }) => (
-        <a key={label} href={href} className={styles.sideBarLink}>
-          <Icon size={18} aria-hidden="true" />
-          <span>{label}</span>
+      <div>
+        <a href="" className={styles.sideBarLogo}>
+          SysAgend
         </a>
-      ))}
+      </div>
+      <div className={styles.sideBarLinks}>
+        {sidebarLinks.map(({ label, href, icon: Icon }) => (
+          <a key={label} href={href} className={styles.sideBarLink}>
+            <Icon size={18} aria-hidden="true" />
+            <span>{label}</span>
+          </a>
+          //fazer hover nos links dps
+        ))}
+      </div>
+      <div className={styles.sideBarAccount}>
+        <CircleUser
+          className={styles.accountIcon}
+          size={18}
+          aria-hidden="true"
+        />
+        <button className={styles.accountButton}>Minha conta</button>
+      </div>
     </nav>
   );
 }

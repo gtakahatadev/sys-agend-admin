@@ -1,5 +1,6 @@
 .sideBar {
   display: flex;
+  justify-content: space-around;
   flex-direction: column;
   padding: 1rem;
   width: 250px;
@@ -11,6 +12,11 @@
   font-family: var(--fonteSecundaria);
   font-size: var(--font-size-lg);
 }
+.sideBarLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
 .sideBarLink {
   color: var(--corBase);
   font-family: var(--fonteSecundaria);
@@ -18,5 +24,23 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 2.5rem;
+}
+.sideBarAccount {
+  color: var(--corBase);
+  font-family: var(--fonteSecundaria);
+  font-size: var(--font-size-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.accountIcon {
+}
+.accountButton {
+  border: none;
+  font-family: var(--fonteSecundaria);
+  font-size: var(--font-size-sm);
+  background: none;
+  color: var(--corBase);
+  padding: 0;
+  margin: 0;
 }

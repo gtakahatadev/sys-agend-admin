@@ -1,0 +1,6 @@
+.calendarContainer {
+  /* A grade precisa de altura definida; flex ocupa o espaço ao lado da sidebar. */
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+}
