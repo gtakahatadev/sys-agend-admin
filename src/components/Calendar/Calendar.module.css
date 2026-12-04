@@ -2,5 +2,10 @@
   /* A grade precisa de altura definida; flex ocupa o espaço ao lado da sidebar. */
   flex: 1;
   min-width: 0;
-  height: 100vh;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 1rem;
+  background-color: var(--corBase);
 }

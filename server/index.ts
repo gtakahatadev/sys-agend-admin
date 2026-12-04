@@ -98,6 +98,21 @@ app.post("/login", async (req: Request, res: Response) => {
 //criação da rota privada para enviar autorização ao frontend para acessar o sistema
 app.post("/sys-agend-admin", async (req: Request, res: Response) => {
   const authorization = req.headers.authorization;
+
+  if (!authorization || !authorization.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "Token não fornecido ou inválido" });
+  }
+
+  const token = authorization.slice(7);
+
+  try {
+    jwt.verify(token, keySecret, { algorithms: ["HS256"] });
+    return res.json({ message: "Acesso autorizado" });
+  } catch (error) {
+    return res
+      .status(401)
+      .json({ message: "Token inválido ou expirado, tente novamente" });
+  }
 });
 
 app.listen(porta, () => {

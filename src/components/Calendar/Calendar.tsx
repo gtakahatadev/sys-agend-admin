@@ -16,6 +16,12 @@ const events: CalendarEvent[] = [
     end: new Date(2026, 4, 5, 10, 0),
     text: "Standup",
   },
+  {
+    id: 2,
+    start: new Date(2026, 4, 5, 11, 0),
+    end: new Date(2026, 4, 5, 12, 0),
+    text: "Gabriel",
+  },
 ];
 
 export default function Calendar() {

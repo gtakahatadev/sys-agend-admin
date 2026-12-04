@@ -4,6 +4,7 @@ import Header from "../components/Header/Header";
 
 interface LoginProps {
   aoCriarConta: () => void;
+  aoEntrar: (token: string) => void;
 }
 
 export default function Login(props: LoginProps) {
@@ -32,6 +33,17 @@ export default function Login(props: LoginProps) {
         setMessage(dataToken.message);
         return;
       }
+
+      const acesso = await fetch("http://localhost:3000/sys-agend-admin", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${dataToken.token}`,
+        },
+      });
+
+      const dadosAcesso = await acesso.json();
+
+      props.aoEntrar(dataToken.token);
 
       setToken(dataToken.token);
       setMessage(dataToken.message);
