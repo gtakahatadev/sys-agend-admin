@@ -4,17 +4,15 @@ import Header from "../components/Header/Header";
 
 interface LoginProps {
   aoCriarConta: () => void;
-  aoEntrar: (token: string) => void;
+  aoEntrar: () => void;
 }
 
 export default function Login(props: LoginProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [token, setToken] = useState("");
   const [message, setMessage] = useState("");
 
   async function acessSystem() {
-    setToken(""); // Limpa o token antes de fazer a requisição
     setMessage(""); // Limpa a mensagem antes de fazer a requisição
 
     try {
@@ -43,12 +41,16 @@ export default function Login(props: LoginProps) {
 
       const dadosAcesso = await acesso.json();
 
-      props.aoEntrar(dataToken.token);
+      if (!acesso.ok) {
+        setMessage(dadosAcesso.message);
+        return;
+      }
 
-      setToken(dataToken.token);
+      props.aoEntrar();
       setMessage(dataToken.message);
     } catch (error) {
       console.error(error);
+      setMessage("Servidor indisponível");
     }
   }
 
@@ -58,9 +60,11 @@ export default function Login(props: LoginProps) {
         <Header />
         <div className="containerForm">
           <form
-            action=""
+            onSubmit={(event) => {
+              event.preventDefault();
+              acessSystem();
+            }}
             className="form"
-            onSubmit={(event) => event.preventDefault()}
           >
             <img src="" alt="" className="formImg" />
             <p className="formParag">Acesso administrativo</p>
@@ -84,7 +88,8 @@ export default function Login(props: LoginProps) {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
-            <button className="formButton" onClick={() => acessSystem()}>
+            {message && <p className="formParag">{message}</p>}
+            <button type="submit" className="formButton">
               Entrar
             </button>
             <span className="containerSignin">

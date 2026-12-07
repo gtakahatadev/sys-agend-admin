@@ -1,22 +1,25 @@
-// import { useState } from "react";
-// import Login from "./pages/Login";
-// import Signin from "./pages/Signin";
+import { useState } from "react";
+import Login from "./pages/Login";
+import Signin from "./pages/Signin";
 import Admin from "./pages/Admin.tsx";
 
 export default function App() {
-  // const [login, setLogin] = useState(true);
+  const [tela, setTela] = useState("login");
 
-  // {
-  //   return login ? (
-  //     <Login aoCriarConta={() => setLogin(false)} />
-  //   ) : (
-  //     <Signin aoEntrar={() => setLogin(true)} />
-  //   );
-  // }
+  if (tela === "admin") {
+    return <Admin aoSair={() => setTela("login")} />;
+  }
+
+  if (tela === "signin") {
+    return <Signin aoEntrar={() => setTela("login")} />;
+  }
 
   return (
     <>
-      <Admin />
+      <Login
+        aoCriarConta={() => setTela("signin")}
+        aoEntrar={() => setTela("admin")}
+      />
     </>
   );
 }

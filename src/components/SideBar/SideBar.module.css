@@ -1,6 +1,6 @@
 .sideBar {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   flex-direction: column;
   padding: 1rem;
   width: 250px;
