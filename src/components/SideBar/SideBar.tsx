@@ -3,27 +3,62 @@ import {
   Calendar,
   CircleUser,
   ClipboardList,
-  Home,
   Users,
   type LucideIcon,
 } from "lucide-react";
 import styles from "./SideBar.module.css";
 
-type SidebarLink = {
-  label: string;
-  href: string;
+export type TelaAtiva =
+  | "calendario"
+  | "agendamento"
+  | "profissionais"
+  | "servicos"
+  | "clientes";
+
+interface sideBarProps {
+  telaAtiva?: TelaAtiva;
+  aoAbrirCalendario?: () => void;
+  aoAbrirAgendamento?: () => void;
+  aoAbrirprofissional?: () => void;
+  aoAbrirServico?: () => void;
+  aoAbrirCliente?: () => void;
+}
+
+interface SideBarLink {
   icon: LucideIcon;
-};
+  label: string;
+  onClick?: () => void;
+}
 
-const sidebarLinks: SidebarLink[] = [
-  { label: "Inicio", href: "", icon: Home },
-  { label: "Agenda geral", href: "", icon: Calendar },
-  { label: "Profissionais", href: "", icon: Briefcase },
-  { label: "Serviços", href: "", icon: ClipboardList },
-  { label: "Clientes", href: "", icon: Users },
-];
+export default function SideBar(props: sideBarProps = {}) {
+  const links: SideBarLink[] = [
+    {
+      icon: Briefcase,
+      label: "Calendário",
+      onClick: props.aoAbrirCalendario,
+    },
+    {
+      icon: Calendar,
+      label: "Agendamento",
+      onClick: props.aoAbrirAgendamento,
+    },
+    {
+      icon: Users,
+      label: "Profissionais",
+      onClick: props.aoAbrirprofissional,
+    },
+    {
+      icon: ClipboardList,
+      label: "Serviços",
+      onClick: props.aoAbrirServico,
+    },
+    {
+      icon: CircleUser,
+      label: "Clientes",
+      onClick: props.aoAbrirCliente,
+    },
+  ];
 
-export default function SideBar() {
   return (
     <nav className={styles.sideBar}>
       <div>
@@ -32,12 +67,16 @@ export default function SideBar() {
         </a>
       </div>
       <div className={styles.sideBarLinks}>
-        {sidebarLinks.map(({ label, href, icon: Icon }) => (
-          <a key={label} href={href} className={styles.sideBarLink}>
-            <Icon size={18} aria-hidden="true" />
-            <span>{label}</span>
-          </a>
-          //fazer hover nos links dps
+        {links.map(({ icon: Icon, label, onClick }) => (
+          <button
+            key={label}
+            className={styles.sideBarLink}
+            type="button"
+            onClick={onClick}
+          >
+            <Icon aria-hidden="true" />
+            {label}
+          </button>
         ))}
       </div>
       <div className={styles.sideBarAccount}>

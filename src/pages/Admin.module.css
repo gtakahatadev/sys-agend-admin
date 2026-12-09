@@ -16,3 +16,10 @@
   border: none;
   cursor: pointer;
 }
+.contentContainer {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}

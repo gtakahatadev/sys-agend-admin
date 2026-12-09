@@ -19,12 +19,18 @@
   gap: 2rem;
 }
 .sideBarLink {
+  background: none;
+  border: none;
   color: var(--corBase);
   font-family: var(--fonteSecundaria);
   font-size: var(--font-size-sm);
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+.sideBarLink:hover {
+  color: var(--corSecundaria);
+  background-color: var(--corBase);
 }
 .sideBarAccount {
   color: var(--corBase);
