@@ -14,7 +14,7 @@ const events: CalendarEvent[] = [
     id: 1,
     start: new Date(2026, 4, 5, 9, 0),
     end: new Date(2026, 4, 5, 10, 0),
-    text: "Standup",
+    text: "Andreia - Lipo",
   },
   {
     id: 2,

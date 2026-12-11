@@ -6,6 +6,7 @@ const porta = 3000;
 import db from "./database.ts";
 import { randomBytes } from "node:crypto";
 const keySecret = randomBytes(32).toString("hex");
+import * as z from "zod";
 
 const app: Express = express();
 app.use(cors());
@@ -113,6 +114,28 @@ app.post("/sys-agend-admin", async (req: Request, res: Response) => {
       .status(401)
       .json({ message: "Token inválido ou expirado, tente novamente" });
   }
+});
+
+app.post("/appointments", (req: Request, res: Response) => {
+  const { name, email, date, time, service } = req.body;
+  const schema = z.object({
+    name: z.string().min(2).max(100),
+    email: z.email(),
+    date: z.iso.date(),
+    time: z.iso.time(),
+    service: z.string().min(2).max(100),
+  });
+
+  const { error } = schema.safeParse({ name, email, date, time, service });
+
+  if (error) {
+    return res.status(400).json({ message: "Dados inválidos", error });
+  }
+  return res.status(200).json({
+    message: "Dados do agendamento recebidos com sucesso!",
+  });
+
+  // Process the valid appointment data here
 });
 
 app.listen(porta, () => {

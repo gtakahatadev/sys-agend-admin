@@ -6,7 +6,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: lightgray;
+  background-color: var(--corPrimaria);
+  color: var(--corBase);
   gap: 12px;
 }
 .appointmentTitle {
@@ -20,6 +21,8 @@
   width: 300px;
 }
 .appointmentButton {
+  background-color: var(--corSecundaria);
+  color: var(--corBase);
   width: 150px;
   gap: 8px;
 }
