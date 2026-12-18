@@ -6,13 +6,15 @@ import {
   getAppointments,
   updateAppointment,
 } from "../controllers/appointments.controller.ts";
+import { authenticateToken } from "../middlewares/auth.ts";
 
-const router: Router = Router();
+export const routerAppointment: Router = Router();
 
-router.post("/appointments", createAppointment);
-router.get("/appointments", getAppointments);
-router.get("/appointments/:id", getAppointmentById);
-router.put("/appointments/:id", updateAppointment);
-router.delete("/appointments/:id", deleteAppointment);
+routerAppointment.use(authenticateToken);
+routerAppointment.post("/appointments", createAppointment);
+routerAppointment.get("/appointments", getAppointments);
+routerAppointment.get("/appointments/:id", getAppointmentById);
+routerAppointment.put("/appointments/:id", updateAppointment);
+routerAppointment.delete("/appointments/:id", deleteAppointment);
 
-export default router;
+export default routerAppointment;

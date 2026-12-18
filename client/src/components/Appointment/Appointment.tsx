@@ -11,10 +11,12 @@ export default function Appointment() {
 
   async function armazenarAgendamento() {
     try {
+      const token = sessionStorage.getItem("authToken");
       const response = await fetch("http://localhost:3000/appointments", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ name, email, date, time, service }),
       });

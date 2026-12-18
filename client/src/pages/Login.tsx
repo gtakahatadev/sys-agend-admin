@@ -46,6 +46,7 @@ export default function Login(props: LoginProps) {
         return;
       }
 
+      sessionStorage.setItem("authToken", dataToken.token);
       props.aoEntrar();
       setMessage(dataToken.message);
     } catch (error) {

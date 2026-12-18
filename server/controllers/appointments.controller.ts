@@ -1,6 +1,12 @@
 import type { Request, Response } from "express";
 import * as z from "zod";
-import db from "../database.ts";
+import {
+  createAppointment as insertAppointment,
+  deleteAppointment as removeAppointment,
+  getAppointmentById as findAppointmentById,
+  getAppointments as selectAppointments,
+  updateAppointment as saveAppointment,
+} from "../models/appointments.model.ts";
 
 const appointmentSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -19,14 +25,6 @@ function parseId(value: string | string[] | undefined) {
   return Number.isInteger(id) && id > 0 ? id : null;
 }
 
-function findAppointmentById(id: number) {
-  return db
-    .prepare(
-      "SELECT id, name, email, date, time, service FROM appointments WHERE id = ?",
-    )
-    .get(id);
-}
-
 export const createAppointment = (req: Request, res: Response) => {
   const result = appointmentSchema.safeParse(req.body);
 
@@ -37,13 +35,7 @@ export const createAppointment = (req: Request, res: Response) => {
     });
   }
 
-  const { name, email, date, time, service } = result.data;
-  const insert = db
-    .prepare(
-      "INSERT INTO appointments (name, email, date, time, service) VALUES (?, ?, ?, ?, ?)",
-    )
-    .run(name, email, date, time, service);
-  const appointment = findAppointmentById(Number(insert.lastInsertRowid));
+  const appointment = insertAppointment(result.data);
 
   return res.status(201).json({
     message: "Agendamento criado com sucesso",
@@ -52,11 +44,7 @@ export const createAppointment = (req: Request, res: Response) => {
 };
 
 export const getAppointments = (_req: Request, res: Response) => {
-  const appointments = db
-    .prepare(
-      "SELECT id, name, email, date, time, service FROM appointments ORDER BY date, time",
-    )
-    .all();
+  const appointments = selectAppointments();
 
   return res.status(200).json({ appointments });
 };
@@ -89,14 +77,7 @@ export const updateAppointment = (req: Request, res: Response) => {
     });
   }
 
-  const { name, email, date, time, service } = result.data;
-  const update = db
-    .prepare(
-      "UPDATE appointments SET name = ?, email = ?, date = ?, time = ?, service = ? WHERE id = ?",
-    )
-    .run(name, email, date, time, service, id);
-
-  if (update.changes === 0) {
+  if (saveAppointment(id, result.data) === 0) {
     return res.status(404).json({ message: "Agendamento não encontrado" });
   }
 
@@ -112,8 +93,7 @@ export const deleteAppointment = (req: Request, res: Response) => {
     return res.status(400).json({ message: "ID de agendamento inválido" });
   }
 
-  const deletion = db.prepare("DELETE FROM appointments WHERE id = ?").run(id);
-  if (deletion.changes === 0) {
+  if (removeAppointment(id) === 0) {
     return res.status(404).json({ message: "Agendamento não encontrado" });
   }
 
