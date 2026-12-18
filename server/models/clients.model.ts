@@ -15,6 +15,8 @@ export function createClient(name: string, email: string, passwordHash: string) 
 
 export function getClientByEmail(email: string): ClientAuthRecord | undefined {
   return db
-    .prepare("SELECT email, senha_hash FROM clients WHERE email = ?")
+    .prepare<[string], ClientAuthRecord>(
+      "SELECT email, senha_hash FROM clients WHERE email = ?",
+    )
     .get(email);
 }
